@@ -1431,6 +1431,27 @@ input, textarea {
     border: 3px solid var(--primary-color);
 }
 
+.author-avatar {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    background: var(--gradient-primary);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Placeholder until the real quote is supplied — see the TODO in index.html */
+.placeholder-quote {
+    opacity: 0.55;
+    font-style: italic;
+}
+
 .author-info h4 {
     font-size: 16px;
     font-weight: 700;

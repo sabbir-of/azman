@@ -54,7 +54,14 @@ Replace the SVG placeholder images in `assets/images/` with your actual images:
 - `project1.jpg` to `project4.jpg` - Project screenshots (recommended: 600x400px)
   (projects 5 and 6 currently reuse `project1.jpg` and `project2.jpg`)
 - `blog1.jpg` to `blog4.jpg` - Blog featured images (recommended: 600x400px)
-- `client1.jpg` to `client3.jpg` - Client photos (recommended: 100x100px)
+- `client1.jpg` to `client3.jpg` - Currently unused; testimonials render initials avatars instead
+
+### Testimonials
+
+Each testimonial card carries a real name and company but a `[Quote pending]` placeholder.
+Replace the placeholder text in `index.html` with the words each person actually said, and
+drop the `placeholder-quote` class from that `<p>`. Do not publish invented quotes against
+a named person.
 
 ### 2. Add Your Resume
 
