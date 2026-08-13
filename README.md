@@ -1,11 +1,13 @@
 # Azman Sabbir - Portfolio Website
 
-A modern, professional portfolio website for a Lead Automation Engineer / SQA Specialist.
+A modern, professional portfolio website for an SQA Engineer / Automation QA Specialist.
+
+Content is kept in sync with `assets/Resume/Azman-Sabbir-Resume.pdf` — when the resume changes, update the About, Resume, Portfolio, and References sections in `index.html` to match.
 
 ## Features
 
-- Clean, modern design with dark theme
-- Blue/Teal accent colors (tech-focused)
+- Clean, modern light theme design
+- Orange/purple accent colors (tech-focused)
 - Fully responsive (mobile, tablet, desktop)
 - Smooth animations using AOS library
 - Interactive elements (navigation, sliders, accordions)
@@ -22,7 +24,8 @@ A modern, professional portfolio website for a Lead Automation Engineer / SQA Sp
 6. **Testimonials** - Client feedback carousel
 7. **Blog** - Latest articles
 8. **FAQ** - Common questions
-9. **Contact** - Contact form and details
+9. **References** - Professional references
+10. **Contact** - Contact form and details
 
 ## Project Structure
 
@@ -35,7 +38,8 @@ azman-portfolio/
 │   └── script.js       # JavaScript functionality
 ├── assets/
 │   ├── images/         # Portfolio images
-│   └── icons/          # SVG icons
+│   ├── icons/          # SVG icons
+│   └── Resume/         # Downloadable resume PDF
 └── README.md           # This file
 ```
 
@@ -48,30 +52,20 @@ Replace the SVG placeholder images in `assets/images/` with your actual images:
 - `profile.jpg` - Your profile photo (recommended: 400x400px)
 - `about.jpg` - About section image (recommended: 500x400px)
 - `project1.jpg` to `project4.jpg` - Project screenshots (recommended: 600x400px)
+  (projects 5 and 6 currently reuse `project1.jpg` and `project2.jpg`)
 - `blog1.jpg` to `blog4.jpg` - Blog featured images (recommended: 600x400px)
 - `client1.jpg` to `client3.jpg` - Client photos (recommended: 100x100px)
 
 ### 2. Add Your Resume
 
-Add your resume PDF file:
-- Save as `assets/Azman_Sabbir_Resume.pdf`
+The downloadable resume lives at `assets/Resume/Azman-Sabbir-Resume.pdf`.
+Replace that file to update the Download Resume buttons in the hero and resume sections.
 
-### 3. Update Contact Form
+### 3. Contact Form
 
-The contact form currently simulates submission. To make it functional:
-
-**Option A: Use Formspree (Easiest)**
-1. Sign up at [formspree.io](https://formspree.io)
-2. Create a new form
-3. Update the form action in `index.html`:
-```html
-<form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-```
-
-**Option B: Use EmailJS**
-1. Sign up at [emailjs.com](https://emailjs.com)
-2. Follow their integration guide
-3. Update `script.js` with your EmailJS credentials
+The contact form is wired to [EmailJS](https://emailjs.com). The public key is initialised
+inline in `index.html`; the service and template IDs are passed to `emailjs.send()` in
+`js/script.js`. To point the form at a different account, update both places.
 
 ### 4. Customize Content
 
@@ -122,11 +116,11 @@ Edit CSS variables in `css/styles.css`:
 
 ```css
 :root {
-    --primary-color: #0ea5e9;      /* Main accent color */
-    --secondary-color: #14b8a6;    /* Secondary accent */
-    --bg-primary: #0f172a;         /* Background dark */
-    --bg-secondary: #1e293b;       /* Background lighter */
-    --text-primary: #f8fafc;       /* Main text color */
+    --primary-color: #e87532;      /* Main accent color */
+    --secondary-color: #7a00df;    /* Secondary accent */
+    --bg-primary: #ffffff;         /* Page background */
+    --bg-secondary: #f9f9f9;       /* Alternate section background */
+    --text-primary: #0f2943;       /* Main text color */
 }
 ```
 
@@ -158,4 +152,4 @@ This project is open source and available for personal use.
 
 ---
 
-Built with care for **Azman Sabbir** - Lead Automation Engineer & SQA Specialist
+Built with care for **Azman Sabbir** - SQA Engineer & Automation QA Specialist

@@ -235,7 +235,9 @@ function initPortfolioFilter() {
             const filter = this.getAttribute('data-filter');
 
             portfolioItems.forEach(item => {
-                if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                const categories = (item.getAttribute('data-category') || '').split(' ');
+
+                if (filter === 'all' || categories.includes(filter)) {
                     item.classList.remove('hidden');
                     item.style.animation = 'fadeIn 0.5s ease forwards';
                 } else {
@@ -254,40 +256,58 @@ function initPortfolioFilter() {
     // Project data
     const projects = {
         1: {
-            title: 'Playwright TypeScript Framework',
-            category: 'Playwright',
+            title: 'AI-Driven Automated QA Workflow',
+            category: 'AI-Driven QA',
             image: 'assets/images/project1.jpg',
-            problem: 'The client needed a robust, maintainable E2E testing framework that could scale with their growing application and integrate seamlessly with their CI/CD pipeline.',
-            solution: 'Designed and implemented a comprehensive Playwright framework using TypeScript with Page Object Model pattern, custom utilities for common operations, and detailed reporting.',
-            tools: ['Playwright', 'TypeScript', 'Page Object Model', 'Allure Reports', 'GitHub Actions'],
-            outcome: 'Reduced test execution time by 40%, improved test reliability to 98%, and enabled parallel test execution across multiple browsers.'
+            problem: 'Writing automation scripts, triaging failed runs, and summarising results for the team consumed a large share of every release cycle — and the feedback still arrived late.',
+            solution: 'Designed and implemented a fully AI-driven QA workflow covering AI-assisted automation test-script generation with Claude AI and Playwright MCP, automated execution of end-to-end suites, AI-powered analysis of failed test cases to identify potential root causes, automatic generation of concise test summaries and bug insights, real-time Slack notifications with execution results and AI-generated reports, and integration with CI/CD pipelines for continuous testing.',
+            tools: ['Claude AI', 'Playwright MCP', 'Playwright', 'Slack', 'CI/CD Pipelines'],
+            outcome: 'Faster feedback on every build, less manual triage of failures, and readable AI-generated test summaries delivered straight to the team channel.'
         },
         2: {
-            title: 'Playwright BDD (Gherkin) Framework',
+            title: 'Playwright Automation Framework (TypeScript)',
             category: 'Playwright',
             image: 'assets/images/project2.jpg',
-            problem: 'Non-technical stakeholders needed visibility into test scenarios and the ability to contribute to test specifications.',
-            solution: 'Implemented BDD automation using Playwright with Cucumber and Gherkin syntax, enabling business-readable test scenarios.',
-            tools: ['Playwright', 'Cucumber', 'Gherkin', 'TypeScript', 'HTML Reports'],
-            outcome: 'Improved stakeholder engagement, better test coverage documentation, and clearer acceptance criteria.'
+            problem: 'Each new project restarted automation from scratch, duplicating the same waits, selectors, and setup code with slightly different bugs each time.',
+            solution: 'Built a reusable Playwright framework in TypeScript with predefined actions and a full helper-method library, so a new suite starts from a tested foundation instead of an empty repository.',
+            tools: ['Playwright', 'TypeScript', 'Page Object Model', 'Helper Library', 'CI/CD'],
+            outcome: 'Consistent structure across client suites, faster onboarding for new automation work, and a single place to fix shared automation logic.'
         },
         3: {
-            title: 'CI/CD Automation Pipeline',
-            category: 'CI/CD',
+            title: 'Playwright BDD Framework (Gherkin)',
+            category: 'BDD',
             image: 'assets/images/project3.jpg',
-            problem: 'Manual test execution was slowing down releases and causing inconsistent quality checks.',
-            solution: 'Designed CI/CD pipelines with GitHub Actions and Jenkins, implementing parallel test execution, automatic retries, and comprehensive reporting.',
-            tools: ['GitHub Actions', 'Jenkins', 'Docker', 'Playwright', 'Slack Integration'],
-            outcome: 'Achieved 70% faster feedback cycles, automated nightly regression runs, and real-time test result notifications.'
+            problem: 'Non-technical stakeholders needed visibility into what the suite actually covered, and the ability to contribute to test specifications themselves.',
+            solution: 'Adapted the same action and helper layer to Gherkin syntax, so business-readable scenarios drive the identical automation core used by the TypeScript framework.',
+            tools: ['Playwright', 'Gherkin', 'Cucumber', 'TypeScript', 'HTML Reports'],
+            outcome: 'Clearer acceptance criteria, living documentation of coverage, and stronger collaboration between QA, product, and development.'
         },
         4: {
-            title: 'UI Automation for Crowdfundly',
-            category: 'Cypress',
+            title: 'Hybrid Test Framework',
+            category: 'Hybrid',
             image: 'assets/images/project4.jpg',
-            problem: 'Critical user journeys including payment flows needed comprehensive automated testing.',
-            solution: 'Developed end-to-end test suite using Cypress covering user registration, campaign creation, donation flows, and admin operations.',
-            tools: ['Cypress', 'JavaScript', 'Stripe Testing', 'Mochawesome Reports'],
-            outcome: 'Achieved 85% coverage of critical paths, caught 15+ bugs before production, and reduced regression testing time by 60%.'
+            problem: 'Web and mobile testing lived in separate repositories with separate conventions, reporting, and maintenance overhead.',
+            solution: 'Built a single hybrid framework covering both web and mobile testing, sharing one action layer, one reporting pipeline, and one set of conventions across platforms.',
+            tools: ['Playwright', 'TypeScript', 'Web Automation', 'Mobile Automation'],
+            outcome: 'One codebase to maintain instead of two, with unified reporting across web and mobile regression runs.'
+        },
+        5: {
+            title: 'Test Labs — AI-Assisted Manual Testing',
+            category: 'AI-Driven QA',
+            image: 'assets/images/project1.jpg',
+            problem: 'Exploratory and one-off manual checks were slow to run and rarely left a reusable trace behind.',
+            solution: 'Set up prompt-driven test execution through Claude Code and Playwright MCP, letting a tester drive real browser runs in plain language and capture the results.',
+            tools: ['Claude Code', 'Playwright MCP', 'Exploratory Testing'],
+            outcome: 'Manual scenarios execute in minutes from a written prompt, and promising flows convert cleanly into automated scripts.'
+        },
+        6: {
+            title: 'Cypress E2E Regression Suite',
+            category: 'Cypress',
+            image: 'assets/images/project2.jpg',
+            problem: 'GameSpace (Thailand) needed dependable regression coverage over critical user journeys as the product grew.',
+            solution: 'Developed and maintained end-to-end automation test scripts in Cypress, steadily expanding regression coverage release over release.',
+            tools: ['Cypress', 'JavaScript', 'Regression Testing', 'CI Integration'],
+            outcome: 'Broader automated regression coverage and earlier detection of breakages across release cycles.'
         }
     };
 
